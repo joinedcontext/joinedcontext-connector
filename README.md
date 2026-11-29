@@ -7,7 +7,7 @@ The Claude and ChatGPT/Codex plugin for the joinedcontext open-data MCP server. 
 | `plugin/` | the plugin: manifests for Claude and Codex, `.mcp.json`, the `open-data` skill, icon. Submit this folder. |
 | `.claude-plugin/marketplace.json` | makes this repository a Claude Code marketplace that lists `plugin/` |
 | `check.py`, `.github/workflows/check.yml` | directory rules tested against the live server |
-| `SUBMISSION.md`, `PUBLISHING.md`, `openai-test-cases.json` | submission answers and manual |
+| `SUBMISSION.md`, `PUBLISHING.md` | submission answers and manual; the ChatGPT review cases live in `plugin/.codex-plugin/plugin.json` |
 
 The plugin directory accepts scripts only from Verified organizations, so `check.py` stays outside the plugin folder.
 

@@ -1,7 +1,7 @@
 {
   "name": "joinedcontext-open-data",
   "displayName": "Joinedcontext Open Data",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search and read open data from European cities and regions (air quality, transport, schools, places, sensor history, charts) through the joinedcontext MCP server. Read-only, no account.",
   "author": {
     "name": "joinedcontext",

@@ -7,11 +7,10 @@ One repository holds everything for both stores. The plugin is the `plugin/` fol
 | `plugin/.mcp.json` | the MCP server, used by the plugin | the MCP server, used by the plugin |
 | `plugin/.claude-plugin/plugin.json` | plugin manifest | |
 | `.claude-plugin/marketplace.json` | makes this repo a plugin marketplace that lists `plugin/` | |
-| `plugin/.codex-plugin/plugin.json` | | plugin manifest with the store listing (`interface`) |
+| `plugin/.codex-plugin/plugin.json` | | plugin manifest with the store listing (`interface`), the 5 positive and 3 negative review cases and the Slovak listing text (`extensions.com.openai`) |
 | `plugin/skills/open-data/SKILL.md` | how to use the tools well | the same skill |
 | `plugin/assets` | directory icon (the logo, 512 × 512 PNG) | logo and composer icon |
 | `SUBMISSION.md` | answers for the Claude directory portal | |
-| `openai-test-cases.json` | | the 5 positive and 3 negative review cases |
 | `check.py` | the directory rules, tested against the live server | the same |
 
 ## 0. Before any submission
@@ -85,7 +84,7 @@ OpenAI's Plugins Directory serves ChatGPT and Codex from one submission.
 ### 3.3 Package
 
 ```bash
-git archive --format=zip -o joinedcontext-open-data-1.0.1.zip HEAD:plugin .codex-plugin .mcp.json skills assets README.md LICENSE
+git archive --format=zip -o joinedcontext-open-data-1.0.2.zip HEAD:plugin .codex-plugin .mcp.json skills assets README.md LICENSE
 ```
 
 `HEAD:plugin` puts the plugin folder's contents at the ZIP root; the path list leaves the Claude manifest out. Raise `version` in both `plugin.json` files before each new upload.
@@ -95,7 +94,7 @@ git archive --format=zip -o joinedcontext-open-data-1.0.1.zip HEAD:plugin .codex
 1. <https://platform.openai.com/plugins> → **Upload new or existing plugin**, choose the **developer identity** `joinedcontext`, upload the ZIP.
 2. **Metadata & Skills**: fix any issue it lists, upload again.
 3. **MCPs** → **Connect**: URL `https://api.smartcity.joinedcontext.com/api/mcp`, authentication **none**, complete the domain check, wait for the tool scan.
-4. **Review information → Review details**: paste the cases from `openai-test-cases.json`. Reviewer credentials: none needed. Add the demo video URL (a 1–2 minute screen recording of the three `defaultPrompt` questions in ChatGPT with the app on, link readable by anyone).
+4. **Review information → Review details**: the 5 positive and 3 negative cases arrive with the ZIP (`extensions.com.openai.review.test_cases`) and are read-only there. Reviewer credentials: none needed. Add the demo video URL (a 1–2 minute screen recording of the three `defaultPrompt` questions in ChatGPT with the app on, link readable by anyone).
 5. **Submit for review** and accept the attestations. Feedback arrives by email.
 6. After approval: open the approved version and **Publish plugin**.
 

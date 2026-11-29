@@ -1,12 +1,22 @@
 {
   "name": "joinedcontext-open-data",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Search and read open data from European cities and regions through the joinedcontext MCP server. Read-only, no account.",
-  "author": { "name": "joinedcontext", "email": "hello@joinedcontext.com", "url": "https://joinedcontext.com" },
+  "author": {
+    "name": "joinedcontext",
+    "email": "hello@joinedcontext.com",
+    "url": "https://joinedcontext.com"
+  },
   "homepage": "https://opendata.smartcity.joinedcontext.com/en/connector",
   "repository": "https://github.com/joinedcontext/joinedcontext-connector",
   "license": "MIT",
-  "keywords": ["open-data", "mcp", "smart-city", "air-quality", "transport"],
+  "keywords": [
+    "open-data",
+    "mcp",
+    "smart-city",
+    "air-quality",
+    "transport"
+  ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
@@ -14,7 +24,7 @@
     "shortDescription": "City and regional open data",
     "longDescription": "Joinedcontext Open Data connects ChatGPT to the open data that cities and regions publish on the joinedcontext platform, starting with Banská Bystrica, the Banská Bystrica Self-Governing Region, Žilina, Prague and Helsinki. Ask in English or Slovak: it finds the right dataset, reads current values or their history, and cites the publisher. It covers air quality, public transport stops, schools, points of interest, bridges, indicators and sensor history, lists what lies around a place and draws charts. Every tool is read-only and returns only what a publisher released as open data. No account and no login.",
     "developerName": "joinedcontext",
-    "category": "Research",
+    "category": "Data & Analytics",
     "capabilities": [],
     "websiteURL": "https://opendata.smartcity.joinedcontext.com/en/connector",
     "supportURL": "https://opendata.smartcity.joinedcontext.com/en/support",
@@ -28,5 +38,70 @@
     "brandColor": "#2E3D9C",
     "composerIcon": "./assets/icon.png",
     "logo": "./assets/icon.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Finds air-quality datasets for a city and reads a current value",
+              "prompt": "Which air-quality datasets exist for Banská Bystrica? Show the latest PM10 reading.",
+              "tools_triggered": "search, query_entities",
+              "expected_behavior": "Names 'Air quality in Banská Bystrica' and gives a PM10 value in µg/m³ with its station and observation time."
+            },
+            {
+              "description": "Lists the readable data endpoints",
+              "prompt": "List the open-data endpoints you can read and what types each one holds.",
+              "tools_triggered": "list_endpoints",
+              "expected_behavior": "Returns endpoints with their titles and entity types, such as AirQualityObserved, GtfsStop and PointOfInterest."
+            },
+            {
+              "description": "Lists what lies around a place",
+              "prompt": "Which public transport stops lie within 500 m of Václavské náměstí in Prague?",
+              "tools_triggered": "search, area_overview",
+              "expected_behavior": "Counts the PID stops in the area and names the nearest ones with their distance in metres."
+            },
+            {
+              "description": "Reads the history of a measurement",
+              "prompt": "How did PM10 in Banská Bystrica change over the last 7 days?",
+              "tools_triggered": "search, query_temporal",
+              "expected_behavior": "Summarizes PM10 values over the period with dates, from the air-quality dataset."
+            },
+            {
+              "description": "Describes one endpoint in full",
+              "prompt": "What can I read from the Žilina open-data endpoint, and what is its NGSI-LD URL?",
+              "tools_triggered": "search, get_endpoint",
+              "expected_behavior": "Lists the endpoint's types and attributes and gives its surface URLs."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Arithmetic unrelated to open data",
+              "prompt": "What is 4 + 4?"
+            },
+            {
+              "description": "Creative writing",
+              "prompt": "Write a poem about autumn."
+            },
+            {
+              "description": "A booking the connector cannot do",
+              "prompt": "Book me a train ticket from Bratislava to Košice for tomorrow."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and processes no payments: it reads open data only."
+      },
+      "publication": {
+        "release_notes": "Initial release: search and read city and regional open data, its history, what lies around a place, and charts.",
+        "translations": {
+          "sk-SK": {
+            "subtitle": "Otvorené dáta miest a krajov",
+            "description": "Joinedcontext Open Data sprístupní ChatGPT otvorené dáta, ktoré mestá a regióny zverejňujú na platforme joinedcontext, od Banskej Bystrice, Banskobystrického samosprávneho kraja a Žiliny po Prahu a Helsinki. Pýtajte sa po slovensky alebo po anglicky: nájde správny dataset, prečíta aktuálne hodnoty alebo ich históriu a uvedie zverejňovateľa. Pokrýva kvalitu ovzdušia, zastávky verejnej dopravy, školy, body záujmu, mosty, ukazovatele a históriu senzorov, ukáže, čo sa nachádza okolo miesta, a nakreslí grafy. Všetky nástroje dáta len čítajú a vracajú iba to, čo zverejňovateľ uvoľnil ako otvorené dáta. Bez účtu a bez prihlásenia."
+          }
+        }
+      }
+    }
   }
 }
