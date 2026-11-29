@@ -12,7 +12,7 @@
   "interface": {
     "displayName": "Joinedcontext Open Data",
     "shortDescription": "City and regional open data",
-    "longDescription": "Joinedcontext Open Data connects ChatGPT to the open data that cities and regions publish on the joinedcontext platform, starting with Banská Bystrica, the Banská Bystrica Self-Governing Region, Žilina, Prague and Helsinki. Ask in English or Slovak: it finds the right dataset, reads current values or their history, and cites the publisher. It covers air quality, public transport stops, schools, points of interest, bridges, indicators and sensor history, and searches the publishers' own announcements and pages. Every tool is read-only and returns only what a publisher released as open data. No account and no login.",
+    "longDescription": "Joinedcontext Open Data connects ChatGPT to the open data that cities and regions publish on the joinedcontext platform, starting with Banská Bystrica, the Banská Bystrica Self-Governing Region, Žilina, Prague and Helsinki. Ask in English or Slovak: it finds the right dataset, reads current values or their history, and cites the publisher. It covers air quality, public transport stops, schools, points of interest, bridges, indicators and sensor history, lists what lies around a place and draws charts. Every tool is read-only and returns only what a publisher released as open data. No account and no login.",
     "developerName": "joinedcontext",
     "category": "Research",
     "capabilities": [],
@@ -23,7 +23,7 @@
     "defaultPrompt": [
       "Which air-quality datasets exist for Banská Bystrica? Show the latest readings.",
       "List the open-data endpoints you can read and what each one holds.",
-      "What did the region announce about road closures? Quote the source page."
+      "Which public transport stops lie within 500 m of Václavské náměstí in Prague?"
     ],
     "brandColor": "#2E3D9C",
     "composerIcon": "./assets/icon.png",

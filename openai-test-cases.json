@@ -13,10 +13,10 @@
       "expected_behavior": "Returns endpoints with their titles and entity types, such as AirQualityObserved, GtfsStop and PointOfInterest."
     },
     {
-      "description": "Searches a publisher's own pages",
-      "prompt": "What did Banská Bystrica announce about traffic and road closures? Quote the source page.",
-      "tools_triggered": ["search_documents"],
-      "expected_behavior": "Quotes announcements from the publisher's pages and names the publisher and page."
+      "description": "Lists what lies around a place",
+      "prompt": "Which public transport stops lie within 500 m of Václavské náměstí in Prague?",
+      "tools_triggered": ["search", "area_overview"],
+      "expected_behavior": "Counts the PID stops in the area and names the nearest ones with their distance in metres."
     },
     {
       "description": "Reads the history of a measurement",

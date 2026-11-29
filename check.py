@@ -75,7 +75,8 @@ def main():
         nxt = hits[0]["nextQuery"]
         call(nxt["tool"], nxt["arguments"])
     call("list_endpoints", {})
-    call("search_documents", {"query": "doprava"})
+    call("area_overview", {"endpoint": "PID stops — Prague", "geometry": "Point",
+                           "coordinates": [14.4269, 50.0810], "maxDistance": 500, "limit": 2})
 
     for page in PAGES:
         try:

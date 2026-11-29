@@ -9,17 +9,17 @@ Paste these answers into <https://claude.ai/directory/manage> → **Submit new**
 
 ## Tools
 
-The portal syncs the 18 tools from the server. All 18 are read-only. If any tool shows a missing title, wait for T-4732 to reach prod and click **Sync** again.
+The portal syncs the 19 tools from the server. All 19 are read-only. If any tool shows a missing title, wait for T-4732 to reach prod and click **Sync** again.
 
 ## Listing
 
 - Server name: `Joinedcontext Open Data`
-- One-liner (200 characters max): `Search and read open data from European cities and regions: air quality, transport, schools, places, sensor history and the publishers' own pages.`
+- One-liner (200 characters max): `Search and read open data from European cities and regions: air quality, transport, schools, places, sensor history and charts of the values.`
 - Description (2,000 characters max):
 
   > Joinedcontext Open Data connects Claude to the open data that cities and regions publish on the joinedcontext platform, starting with Banská Bystrica, the Banská Bystrica Self-Governing Region, Žilina, Prague and Helsinki.
   >
-  > Ask in English or Slovak. Claude finds the right dataset, reads the current values or their history, and cites the publisher. It can search air quality, public transport stops and timetables, schools, points of interest, bridges, indicators and sensor history, filter by place and time, and search the publishers' own announcements and pages.
+  > Ask in English or Slovak. Claude finds the right dataset, reads the current values or their history, and cites the publisher. It can search air quality, public transport stops and timetables, schools, points of interest, bridges, indicators and sensor history, filter by place and time, list what lies around a place, and draw charts.
   >
   > Every tool is read-only and returns only what a publisher released as open data. The connector needs no account and no login.
 - Categories: Data & Analytics; Government; Research

@@ -2,14 +2,14 @@
 
 > **Status: in preparation.** The connector works today as a custom connector, but it is not yet published in the Claude or ChatGPT directories. Directory submissions are under review.
 
-A remote MCP connector and plugin that lets Claude, ChatGPT and Codex search and read the open data that Slovak and other European cities and regions publish on the joinedcontext platform: air quality, transport, schools, points of interest, sensor history, and the publishers' own web pages.
+A remote MCP connector and plugin that lets Claude, ChatGPT and Codex search and read the open data that Slovak and other European cities and regions publish on the joinedcontext platform: air quality, transport, schools, points of interest, sensor history, and charts of those values.
 
 | | |
 |---|---|
 | Server URL | `https://api.smartcity.joinedcontext.com/api/mcp` |
 | Transport | Streamable HTTP |
 | Authentication | none: the connector serves open data only |
-| Tools | 18, all read-only |
+| Tools | 19, all read-only |
 | Documentation | <https://opendata.smartcity.joinedcontext.com/en/connector> |
 | Privacy policy | <https://opendata.smartcity.joinedcontext.com/en/privacy> |
 | Terms of use | <https://opendata.smartcity.joinedcontext.com/en/terms> |
@@ -41,7 +41,7 @@ Each one exercises a different tool.
 
 1. "Which air-quality datasets do you have for Banská Bystrica? Show me the latest readings." (`search`, then `query_entities`)
 2. "List the data endpoints you can read and what types each one holds." (`list_endpoints`, `get_endpoint`)
-3. "What did the region announce about road closures and traffic? Quote the source page." (`search_documents`)
+3. "Which public transport stops lie within 500 m of Václavské náměstí in Prague?" (`area_overview`)
 4. "How did PM10 in Banská Bystrica change over the last week?" (`query_temporal`)
 5. "Which bus stops are within 500 m of the Žilina town centre?" (`query_entities` with a geo filter)
 
@@ -53,9 +53,10 @@ All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 |---|---|
 | `search` | Ranks datasets for a question by title, description (sk, en), type, domain, place and publisher |
 | `list_endpoints`, `get_endpoint` | The readable data endpoints, and one endpoint whole |
-| `search_documents` | Searches the publishers' own web pages |
 | `query_entities`, `get_entity` | Reads current values, with type, attribute, text and geo filters |
+| `area_overview` | Counts every type in an area and lists the nearest entities |
 | `query_temporal`, `retrieve_temporal` | Reads history |
+| `render_chart` | Draws one read as a PNG chart |
 | `list_types`, `get_type`, `list_type_details`, `list_attributes`, `get_attribute`, `list_attribute_details`, `get_attribute_value` | Describe the data model |
 | `summarize`, `describe_access`, `describe_schema` | Summaries, access rules and schemas of an endpoint |
 
