@@ -85,10 +85,10 @@ OpenAI's Plugins Directory serves ChatGPT and Codex from one submission.
 ### 3.3 Package
 
 ```bash
-git archive --format=zip -o joinedcontext-open-data-1.0.1.zip HEAD:plugin
+git archive --format=zip -o joinedcontext-open-data-1.0.1.zip HEAD:plugin .codex-plugin .mcp.json skills assets README.md LICENSE
 ```
 
-`HEAD:plugin` puts the plugin folder's contents at the ZIP root and leaves the CI, the check and the submission notes out. Raise `version` in both `plugin.json` files before each new upload.
+`HEAD:plugin` puts the plugin folder's contents at the ZIP root; the path list leaves the Claude manifest out. Raise `version` in both `plugin.json` files before each new upload.
 
 ### 3.4 Submit
 
