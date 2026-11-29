@@ -43,7 +43,7 @@ Each one exercises a different tool.
 2. "List the data endpoints you can read and what types each one holds." (`list_endpoints`, `get_endpoint`)
 3. "Which public transport stops lie within 500 m of Václavské náměstí in Prague?" (`area_overview`)
 4. "How did PM10 in Banská Bystrica change over the last week?" (`query_temporal`)
-5. "Which bus stops are within 500 m of the Žilina town centre?" (`query_entities` with a geo filter)
+5. "Which public transport stops are within 500 m of Hlavné námestie in Bratislava?" (`query_entities` with a geo filter)
 
 ## Tools
 
