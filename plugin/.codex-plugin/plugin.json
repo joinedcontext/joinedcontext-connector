@@ -1,6 +1,6 @@
 {
   "name": "joinedcontext-open-data",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search and read open data from European cities and regions through the joinedcontext MCP server. Read-only, no account.",
   "author": { "name": "joinedcontext", "email": "hello@joinedcontext.com", "url": "https://joinedcontext.com" },
   "homepage": "https://opendata.smartcity.joinedcontext.com/en/connector",

@@ -68,7 +68,7 @@ def main():
     check("tool titles are unique",
           len({t.get("title") or t.get("annotations", {}).get("title") for t in tools}) == len(tools))
 
-    # The example prompts in README.md, as the tool calls Claude makes for them.
+    # The example prompts in plugin/README.md, as the tool calls Claude makes for them.
     hits = call("search", {"query": "air quality", "limit": 3}).get("structuredContent", {}).get("hits", [])
     check("search finds air-quality datasets", len(hits) > 0, f"{len(hits)} hits")
     if hits:

@@ -14,3 +14,8 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       - run: python3 check.py
+      - name: plugin/ holds only what the plugin directory accepts from unverified organizations
+        run: |
+          bad=$(git ls-files plugin | grep -vE '\.(md|json|png)$|^plugin/LICENSE$' || true)
+          shebang=$(git grep -l '^#!' -- plugin || true)
+          if [ -n "$bad$shebang" ]; then echo "not allowed in plugin/: $bad $shebang"; exit 1; fi

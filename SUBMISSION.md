@@ -54,7 +54,7 @@ The portal syncs the 19 tools from the server. All 19 are read-only. If any tool
 ## Test & launch
 
 - Test account: none needed. Reviewers add the URL as a custom connector (Settings → Connectors → Add custom connector) and can call every tool with no credentials.
-- Steps for reviewers: add the connector, then try the five example prompts in README.md. Each one calls a different tool.
+- Steps for reviewers: add the connector, then try the five example prompts in plugin/README.md. Each one calls a different tool.
 - Confirm: every tool has been run, through `check.py` and as a custom connector in Claude.
 
 ## Compliance

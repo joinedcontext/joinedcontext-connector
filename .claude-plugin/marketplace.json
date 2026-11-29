@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "joinedcontext-open-data",
-      "source": "./",
+      "source": "./plugin",
       "description": "Open data from European cities and regions through the joinedcontext MCP server. Read-only, no account."
     }
   ]
