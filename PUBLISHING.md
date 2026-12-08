@@ -9,7 +9,7 @@ One repository holds everything for both stores. The plugin is the `plugin/` fol
 | `.claude-plugin/marketplace.json` | makes this repo a plugin marketplace that lists `plugin/` | |
 | `plugin/.codex-plugin/plugin.json` | | plugin manifest with the store listing (`interface`), the 5 positive and 3 negative review cases and the Slovak listing text (`extensions.com.openai`) |
 | `plugin/skills/open-data/SKILL.md` | how to use the tools well | the same skill |
-| `plugin/assets` | directory icon (the logo, 512 × 512 PNG) | logo and composer icon |
+| `assets/icon.png` | logo uploaded in the portal (512 × 512 PNG); kept out of `plugin/` because the directory policy refuses images the plugin does not need | logo and composer icon, added to the ZIP |
 | `SUBMISSION.md` | answers for the Claude directory portal | |
 | `check.py` | the directory rules, tested against the live server | the same |
 
@@ -18,7 +18,7 @@ One repository holds everything for both stores. The plugin is the `plugin/` fol
 1. T-4732 is on prod: every tool has a title and all three hints.
 2. `python3 check.py` prints `all checks passed`.
 3. `claude plugin validate plugin` prints `Validation passed`.
-4. `plugin/` holds only Markdown, JSON and the PNG icon: no `.py`, no `#!` file, no package-manager file.
+4. `plugin/` holds only Markdown, JSON and `LICENSE`: no image, no `.py`, no `#!` file, no package-manager file.
 
 ## 1. GitHub
 
@@ -51,7 +51,7 @@ The plugin brings the MCP server and the `open-data` skill. To make it the defau
 ### 2.3 The public Connectors Directory
 
 1. Open <https://claude.ai/directory/manage>, then **Submit new → MCP connector**. Any paid plan can submit.
-2. Paste the answers from `SUBMISSION.md` step by step and upload the logo from `plugin/assets`.
+2. Paste the answers from `SUBMISSION.md` step by step and upload the logo from `assets`.
 3. Submit. Anthropic scans the server and lists it as a Community connector. Status and reviewer feedback appear in the same portal; escalations go to <mcp-review@anthropic.com>.
 
 ### 2.4 The plugin directory
@@ -59,7 +59,7 @@ The plugin brings the MCP server and the `open-data` skill. To make it the defau
 In the same portal choose **Submit new → Plugin bundle**:
 
 1. **Source**: repository `joinedcontext/joinedcontext-connector`, plugin path `plugin`, branch empty (follows `main`). Every push to `main` becomes a new version and runs the checks again. Select **Validate** and fix anything marked **Blocking**, then **Re-validate**.
-2. **Listing details**: the portal reads name, icon and the four URLs from `.claude-plugin/plugin.json`; the README becomes the description.
+2. **Listing details**: the portal reads name and the four URLs from `.claude-plugin/plugin.json`; upload the icon from `assets/icon.png` there; the README becomes the description.
 3. **Data handling**: our own API, open data only, no personal health data, no sponsored content.
 4. **Compliance**: accept the acknowledgments.
 5. **Review and submit**.
@@ -84,10 +84,11 @@ OpenAI's Plugins Directory serves ChatGPT and Codex from one submission.
 ### 3.3 Package
 
 ```bash
-git archive --format=zip -o joinedcontext-open-data-1.0.2.zip HEAD:plugin .codex-plugin .mcp.json skills assets README.md LICENSE
+git archive --format=zip -o joinedcontext-open-data-1.0.3.zip HEAD:plugin .codex-plugin .mcp.json skills README.md LICENSE
+python3 -c "import zipfile; zipfile.ZipFile('joinedcontext-open-data-1.0.3.zip', 'a').write('assets/icon.png')"
 ```
 
-`HEAD:plugin` puts the plugin folder's contents at the ZIP root; the path list leaves the Claude manifest out. Raise `version` in both `plugin.json` files before each new upload.
+`HEAD:plugin` puts the plugin folder's contents at the ZIP root; the path list leaves the Claude manifest out. The second line adds the icon from the repository root as `assets/icon.png`, where `.codex-plugin/plugin.json` expects it. Raise `version` in both `plugin.json` files before each new upload.
 
 ### 3.4 Submit
 

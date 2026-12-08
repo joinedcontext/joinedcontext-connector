@@ -4,7 +4,7 @@ The Claude and ChatGPT/Codex plugin for the joinedcontext open-data MCP server. 
 
 | Path | What it is |
 |---|---|
-| `plugin/` | the plugin: manifests for Claude and Codex, `.mcp.json`, the `open-data` skill, icon. Submit this folder. |
+| `plugin/` | the plugin: manifests for Claude and Codex, `.mcp.json`, the `open-data` skill. Submit this folder. `assets/` holds the icon, outside the plugin. |
 | `.claude-plugin/marketplace.json` | makes this repository a Claude Code marketplace that lists `plugin/` |
 | `check.py`, `.github/workflows/check.yml` | directory rules tested against the live server |
 | `SUBMISSION.md`, `PUBLISHING.md` | submission answers and manual; the ChatGPT review cases live in `plugin/.codex-plugin/plugin.json` |
