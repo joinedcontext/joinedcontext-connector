@@ -19,3 +19,9 @@ jobs:
           bad=$(git ls-files plugin | grep -vE '\.(md|json)$|^plugin/LICENSE$' || true)
           shebang=$(git grep -l '^#!' -- plugin || true)
           if [ -n "$bad$shebang" ]; then echo "not allowed in plugin/: $bad $shebang"; exit 1; fi
+      - name: plugin/ holds no command, web address or settings-file name (directory policy)
+        run: |
+          hits=$(git grep -n -i -E 'https?://|www\.|[a-z0-9._-]+@[a-z0-9-]+\.[a-z]|\b[a-z0-9-]+\.(com|org|net|io|sk|cz|eu|fi|dev)\b|\.mcp\.json|\.codex|\bnpm\b|\bnpx\b|\bpip\b|\bcurl\b|\bwget\b|\bbrew\b|\$\{?[A-Z_]{2,}|settings|credential|token|password|\bhooks?\b|\bagents?\b|download|install|claude\.md|agents\.md|sessionstart|--allowed|&#[0-9]+;|window\.' -- plugin \
+            | grep -v -E '^plugin/(\.claude-plugin/plugin|\.mcp)\.json:[0-9]+: *"(url|homepage|documentationUrl|supportUrl|privacyPolicyUrl|termsOfServiceUrl)": "https://[^"]*",?$' \
+            | grep -v '^plugin/LICENSE:' || true)
+          if [ -n "$hits" ]; then echo "$hits"; echo "plugin/ holds text the directory policy refuses"; exit 1; fi

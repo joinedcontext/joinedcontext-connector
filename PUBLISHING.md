@@ -7,7 +7,7 @@ One repository holds everything for both stores. The plugin is the `plugin/` fol
 | `plugin/.mcp.json` | the MCP server, used by the plugin | the MCP server, used by the plugin |
 | `plugin/.claude-plugin/plugin.json` | plugin manifest | |
 | `.claude-plugin/marketplace.json` | makes this repo a plugin marketplace that lists `plugin/` | |
-| `plugin/.codex-plugin/plugin.json` | | plugin manifest with the store listing (`interface`), the 5 positive and 3 negative review cases and the Slovak listing text (`extensions.com.openai`) |
+| `codex/.codex-plugin/plugin.json` | | plugin manifest, kept out of `plugin/` because it names `.mcp.json`, which the Claude directory policy refuses, with the store listing (`interface`), the 5 positive and 3 negative review cases and the Slovak listing text (`extensions.com.openai`) |
 | `plugin/skills/open-data/SKILL.md` | how to use the tools well | the same skill |
 | `assets/icon.png` | logo uploaded in the portal (512 × 512 PNG); kept out of `plugin/` because the directory policy refuses images the plugin does not need | logo and composer icon, added to the ZIP |
 | `SUBMISSION.md` | answers for the Claude directory portal | |
@@ -19,6 +19,7 @@ One repository holds everything for both stores. The plugin is the `plugin/` fol
 2. `python3 check.py` prints `all checks passed`.
 3. `claude plugin validate plugin` prints `Validation passed`.
 4. `plugin/` holds only Markdown, JSON and `LICENSE`: no image, no `.py`, no `#!` file, no package-manager file.
+5. No file in `plugin/` holds a URL, domain, email address, install or shell command, package-manager name, `$VARIABLE`, settings-file name (`.mcp.json`) or the words settings, credentials, hooks, agents. URLs may stay only in the link fields of `plugin.json` (`homepage`, `author.url`, the four listing URLs) and in `url` of `.mcp.json`. Install steps and links live in the root `README.md`. CI enforces this (v1.0.3 was refused for it on 2026-12-09).
 
 ## 1. GitHub
 
@@ -84,11 +85,12 @@ OpenAI's Plugins Directory serves ChatGPT and Codex from one submission.
 ### 3.3 Package
 
 ```bash
-git archive --format=zip -o joinedcontext-open-data-1.0.3.zip HEAD:plugin .codex-plugin .mcp.json skills README.md LICENSE
-python3 -c "import zipfile; zipfile.ZipFile('joinedcontext-open-data-1.0.3.zip', 'a').write('assets/icon.png')"
+v=1.0.4
+git archive --format=zip -o joinedcontext-open-data-$v.zip HEAD:plugin .mcp.json skills README.md LICENSE
+python3 -c "import sys, zipfile; z = zipfile.ZipFile(sys.argv[1], 'a'); z.write('codex/.codex-plugin/plugin.json', '.codex-plugin/plugin.json'); z.write('assets/icon.png')" joinedcontext-open-data-$v.zip
 ```
 
-`HEAD:plugin` puts the plugin folder's contents at the ZIP root; the path list leaves the Claude manifest out. The second line adds the icon from the repository root as `assets/icon.png`, where `.codex-plugin/plugin.json` expects it. Raise `version` in both `plugin.json` files before each new upload.
+`HEAD:plugin` puts the plugin folder's contents at the ZIP root; the path list leaves the Claude manifest out. The second line adds the Codex manifest as `.codex-plugin/plugin.json` and the icon as `assets/icon.png`, where the manifest expects it. Raise `version` in `plugin/.claude-plugin/plugin.json` and `codex/.codex-plugin/plugin.json` before each new upload.
 
 ### 3.4 Submit
 
@@ -106,4 +108,4 @@ A ChatGPT Business or Enterprise admin can add the server as a custom app (MCP U
 ## 4. After publishing
 
 - Change a tool: run `check.py` against dev, then prod, then use **Rescan** in OpenAI's portal and **Sync** in Claude's.
-- Change the listing text: edit `SUBMISSION.md` or `.codex-plugin/plugin.json`, raise the version, and resubmit.
+- Change the listing text: edit `SUBMISSION.md` or `codex/.codex-plugin/plugin.json`, raise the version, and resubmit.

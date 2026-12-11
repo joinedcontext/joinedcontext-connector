@@ -1,6 +1,6 @@
 ---
 name: open-data
-description: Answer questions about city and regional open data (air quality, transport, schools, places, sensors, history, charts) for Banská Bystrica, the Banská Bystrica region, Žilina, Prague and Helsinki with the joinedcontext MCP tools. Use when the user asks about such data or wants a script that downloads it.
+description: Answer questions about city and regional open data (air quality, transport, schools, places, sensors, history, charts) for Banská Bystrica, the Banská Bystrica region, Žilina, Prague and Helsinki with the joinedcontext MCP tools. Use when the user asks about such data or wants code that reads it.
 ---
 
 # Joinedcontext Open Data
@@ -11,4 +11,4 @@ description: Answer questions about city and regional open data (air quality, tr
 4. What lies around a place: `area_overview` on an Endpoint, with a point and `maxDistance` in metres. A chart: `render_chart`.
 5. Cite the dataset title and publisher in the answer. Never guess a value the tools did not return.
 
-For a script, read the Endpoint's URLs with `get_endpoint` and write code that calls those public URLs.
+For code, `get_endpoint` names the Endpoint's public NGSI-LD API; write the code against that API.

@@ -1,40 +1,8 @@
-# Joinedcontext Open Data connector
+# Joinedcontext Open Data
 
-> **Status: in preparation.** The connector works today as a custom connector, but it is not yet published in the Claude or ChatGPT directories. Directory submissions are under review.
+A plugin that lets Claude search and read the open data that Slovak and other European cities and regions publish on the joinedcontext platform: air quality, public transport, schools, points of interest, sensor history, and charts of those values. It covers Banská Bystrica, the Banská Bystrica Self-Governing Region, Žilina, Prague and Helsinki.
 
-A remote MCP connector and plugin that lets Claude, ChatGPT and Codex search and read the open data that Slovak and other European cities and regions publish on the joinedcontext platform: air quality, transport, schools, points of interest, sensor history, and charts of those values.
-
-| | |
-|---|---|
-| Server URL | `https://api.smartcity.joinedcontext.com/api/mcp` |
-| Transport | Streamable HTTP |
-| Authentication | none: the connector serves open data only |
-| Tools | 19, all read-only |
-| Documentation | <https://opendata.smartcity.joinedcontext.com/en/connector> |
-| Privacy policy | <https://opendata.smartcity.joinedcontext.com/en/privacy> |
-| Terms of use | <https://opendata.smartcity.joinedcontext.com/en/terms> |
-| Support | <https://opendata.smartcity.joinedcontext.com/en/support>, <hello@joinedcontext.com> |
-
-## Add it to Claude
-
-**For the whole organization (Team or Enterprise):** an Owner opens **Admin settings → Connectors → Add custom connector**, names it `Joinedcontext Open Data` and pastes the server URL. Every member then finds it under **Settings → Connectors** and turns it on. Nobody logs in.
-
-**For yourself (Pro or Max):** **Settings → Connectors → Add custom connector**, the same name and URL.
-
-**Claude Code, as a plugin (MCP server plus a usage skill):**
-
-```bash
-/plugin marketplace add joinedcontext/joinedcontext-connector
-/plugin install joinedcontext-open-data@joinedcontext
-```
-
-**Claude Code, the server only:**
-
-```bash
-claude mcp add --transport http joinedcontext https://api.smartcity.joinedcontext.com/api/mcp
-```
-
-Once the directory lists it, everyone can add it from **Settings → Connectors → Browse connectors** instead.
+The plugin bundles the joinedcontext MCP server (19 tools, all read-only) and a short skill on how to use them. It needs no account. Every tool returns only data its publishers released as open data.
 
 ## Example prompts
 
@@ -48,7 +16,7 @@ Each one exercises a different tool.
 
 ## Tools
 
-All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`) and return only data its publishers released as open data.
+All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`).
 
 | Tool | What it does |
 |---|---|
@@ -63,4 +31,4 @@ All tools are read-only (`readOnlyHint: true`, `destructiveHint: false`) and ret
 
 ## Privacy
 
-The connector needs no account and sets no cookie. It receives each tool call's arguments and the caller's IP address. The edge counts calls per IP address in memory to limit their rate; the services write requests to container logs, which the server rotates and nobody archives or sends to analytics. What a person types stays with their assistant. Full policy: <https://opendata.smartcity.joinedcontext.com/en/privacy>. Contact: <hello@joinedcontext.com>.
+The server sets no cookie and keeps no profile. It receives each tool call's arguments and the caller's IP. The edge counts calls per IP in memory to limit their rate; the services write requests to container logs, which the server rotates and nobody archives or sends to analytics. What a person types stays with their assistant. The plugin's homepage links the full privacy policy, terms and support contact.
