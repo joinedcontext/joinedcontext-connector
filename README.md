@@ -8,7 +8,7 @@ The Claude and ChatGPT/Codex plugin for the joinedcontext open-data MCP server. 
 | `codex/.codex-plugin/plugin.json` | the ChatGPT/Codex manifest with listing and review cases, added to the ChatGPT ZIP |
 | `assets/icon.png` | the icon, outside the plugin |
 | `.claude-plugin/marketplace.json` | makes this repository a Claude Code marketplace that lists `plugin/` |
-| `check.py`, `.github/workflows/check.yml` | directory rules tested against the live server |
+| `check.py`, `test_check.py`, `.github/workflows/check.yml` | directory rules tested against the live server, and the test of that script against canned answers |
 | `SUBMISSION.md`, `PUBLISHING.md` | submission answers and manual; the ChatGPT review cases live in `codex/.codex-plugin/plugin.json` |
 
 The plugin directory accepts scripts only from Verified organizations, so `check.py` stays outside the plugin folder.
