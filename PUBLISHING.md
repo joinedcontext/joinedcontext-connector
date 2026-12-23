@@ -23,7 +23,7 @@ One repository holds everything for both stores. The plugin is the `plugin/` fol
 
 ## 1. GitHub
 
-The repository is public at `github.com/joinedcontext/joinedcontext-connector`. The `check` workflow runs `check.py` on every push and once a day, so a broken server shows as a red badge before a reviewer finds it.
+The repository is public at `github.com/joinedcontext/joinedcontext-connector`. The `check` workflow runs the repository's own checks on every push, and `check.py` against the live server once a day and on demand, so a broken server shows as a red badge before a reviewer finds it.
 
 ## 2. Claude
 
